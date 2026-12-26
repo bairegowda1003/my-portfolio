@@ -413,3 +413,47 @@ kbd{font-family:var(--mono);font-size:10px;color:var(--muted);background:color-m
   .resume-pop{position:static}
   .hero-ctas .res-menu{top:calc(100% + 8px);left:0;right:auto;min-width:0;width:min(100%,320px)}
 }
+/* Mobile homepage portrait: keep the face clear and all text unobstructed.
+   Append this block at the very end of cinematic.css. */
+@media (max-width: 700px) {
+  #home.hero {
+    padding-top: 10px;
+  }
+
+  #home .hero-main {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+
+  #home .hero-portrait-bg {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: clamp(168px, 50vw, 246px);
+    margin: 0;
+    overflow: hidden;
+  }
+
+  #home .hero-portrait-bg img {
+    object-fit: contain;
+    object-position: center;
+    opacity: .56;
+    filter: grayscale(.65) brightness(1.12) contrast(1.04);
+    -webkit-mask-image: radial-gradient(ellipse 56% 100% at 50% 27%, #000 44%, transparent 100%);
+    mask-image: radial-gradient(ellipse 56% 100% at 50% 27%, #000 44%, transparent 100%);
+  }
+
+  #home .hero-content {
+    grid-column: 1;
+    grid-row: 2;
+    padding-top: 0;
+  }
+
+  #home .identity-stage {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
